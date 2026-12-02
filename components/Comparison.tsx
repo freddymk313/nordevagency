@@ -1,69 +1,28 @@
 "use client";
+
 import { motion } from "framer-motion";
-import { Check, X } from "lucide-react";
-import SectionHeading from "./SectionHeading";
-
-const without = [
-  "Generic template sites",
-  "Weeks of back-and-forth",
-  "No strategy, just pages",
-  "You disappear on Google",
-  "Looks like every competitor",
-];
-
-const withN = [
-  "100% custom-built",
-  "Delivered in 14 days",
-  "Built to convert",
-  "SEO-ready from day one",
-  "Stands out instantly",
-];
+import { ArrowRight, Check, X } from "lucide-react";
+import { COMPARISON_CONTENT, type ComparisonColumn } from "@/content";
 
 export function Comparison() {
   return (
-    <section className="relative py-24 sm:py-32 bg-background">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* <div className="text-center mb-16">
-          <div className="mb-4 md:mb-6 inline-flex items-center *gap-2 rounded-full border border-green-accent bg-background px-4 py-1.5 font-bold uppercase tracking-[0.2em] text-green-accent">
-            <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-green-accent block">
-              From ignored to world-class
-            </span>
-          </div>
-          
-          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
-            Your website is your best salesperson. <br />
-            <span className="text-muted-foreground">
-              Is yours doing its job?
+    <section id="offre" className="relative bg-background py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
+            <span className="text-foreground/55">
+              {COMPARISON_CONTENT.headingMuted}
+            </span>{" "}
+            <span className="font-serif italic font-normal text-foreground">
+              {COMPARISON_CONTENT.headingHighlight}
             </span>
           </h2>
-          <p className="font-sans text-muted-foreground text-lg max-w-2xl mx-auto">
-            Most agency websites lose visitors in the first 5 seconds. We fix
-            that.
-          </p>
-        </div> */}
+        </div>
 
-        {/* <SectionHeading
-          eyebrow="From ignored to world-class"
-          title={
-            <>
-              Your website is your best salesperson.{" "}
-              <span className="text-muted-foreground">
-                Is yours doing its job?
-              </span>
-            </>
-          }
-          subtitle="Most agency websites lose visitors in the first 5 seconds. We fix that."
-        /> */}
-
-        <SectionHeading
-          eyebrow="From ignored to world-class"
-          title={<>Your website is your best salesperson. <span className="text-muted-foreground">Is yours doing its job?</span></>}
-          subtitle="Most agency websites lose visitors in the first 5 seconds. We fix that."
-        />
-
-        <div className="grid gap-6 md:grid-cols-2 mt-16">
-          <Card variant="bad" title="Without Nordev" items={without} />
-          <Card variant="good" title="With Nordev" items={withN} />
+        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          {COMPARISON_CONTENT.columns.map((col, idx) => (
+            <Card key={col.id} column={col} index={idx} />
+          ))}
         </div>
       </div>
     </section>
@@ -71,75 +30,107 @@ export function Comparison() {
 }
 
 function Card({
-  variant,
-  title,
-  items,
+  column,
+  index,
 }: {
-  variant: "bad" | "good";
-  title: string;
-  items: string[];
+  column: ComparisonColumn;
+  index: number;
 }) {
-  const isGood = variant === "good";
+  const isGood = Boolean(column.highlighted);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6 }}
-      className={`relative overflow-hidden rounded-4xl border p-8 transition-colors ${
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ delay: index * 0.06, duration: 0.45, ease: "easeOut" }}
+      className={`flex h-full flex-col rounded-3xl border p-7 sm:p-8 transition-colors ${
         isGood
-          ? "border-green-accent/20 bg-surface-elevated/50" // Utilise ton vert et ta surface
-          : "border-destructive/10 bg-surface/30" // Utilise ton rouge destructif
+          ? "border-green-accent bg-green-accent/[0.04]"
+          : "border-border bg-card"
       }`}
     >
-      {/* Effet de halo subtil pour la carte "Good" */}
-      {isGood && (
-        <div className="absolute -right-20 -top-20 h-40 w-40 bg-green-accent/10 blur-[80px]" />
-      )}
-
-      <div className="relative z-10 mb-8 flex items-center gap-4">
+      {column.badge && (
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-full *shadow-sm ${
+          className={`mb-4 inline-flex self-start items-center rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide ${
             isGood
               ? "bg-green-accent text-black"
-              : "bg-destructive/20 text-destructive"
+              : "border border-border bg-muted text-foreground/75"
+          }`}
+        >
+          {column.badge}
+        </div>
+      )}
+
+      <div className="mb-6 flex items-start gap-3.5">
+        <div
+          className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+            isGood
+              ? "bg-green-accent text-black"
+              : "border border-border bg-muted text-foreground/60"
           }`}
         >
           {isGood ? (
-            <Check className="h-6 w-6 stroke-[3px]" />
+            <Check className="h-4 w-4 stroke-[2.75]" />
           ) : (
-            <X className="h-6 w-6 stroke-[3px]" />
+            <X className="h-4 w-4 stroke-[2.25]" />
           )}
         </div>
-        <h3 className="font-display text-2xl font-bold tracking-tight">
-          {title}
-        </h3>
-      </div>
-
-      <ul className="relative z-10 space-y-5">
-        {items.map((item, i) => (
-          <motion.li
-            key={item}
-            initial={{ opacity: 0, x: isGood ? 10 : -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            className={`flex items-start gap-3 border-b border-border/40 pb-4 last:border-b-0 last:pb-0 ${
-              isGood ? "text-foreground" : "text-muted-foreground"
+        <div>
+          <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {column.title}
+          </h3>
+          <p
+            className={`mt-1 text-sm leading-snug ${
+              isGood
+                ? "*font-serif *italic text-[17px] text-green-accent-deep"
+                : "text-[#525252]"
             }`}
           >
-            <div className="mt-1">
+            {column.headline}
+          </p>
+        </div>
+      </div>
+
+      <ul className="flex-1 space-y-3.5 border-t border-border/80 pt-6">
+        {column.items.map((item) => (
+          <li
+            key={item}
+            className={`flex items-start gap-3 text-sm leading-relaxed sm:text-[15px] ${
+              isGood ? "font-medium text-foreground" : "text-[#525252]"
+            }`}
+          >
+            <span className="mt-1 shrink-0">
               {isGood ? (
-                <Check className="h-5 w-5 shrink-0 text-green-accent" />
+                <Check className="h-4 w-4 text-green-accent-deep stroke-[2.5]" />
               ) : (
-                <X className="h-5 w-5 shrink-0 text-destructive/50" />
+                <X className="h-4 w-4 text-foreground/40 stroke-[2]" />
               )}
-            </div>
-            <span className="font-sans text-base leading-relaxed">{item}</span>
-          </motion.li>
+            </span>
+            <span>{item}</span>
+          </li>
         ))}
       </ul>
+
+      {column.ctaLabel && column.ctaHref && (
+        <a
+          href={column.ctaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`group mt-7 inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-sm font-semibold transition-all duration-200 ${
+            isGood
+              ? "bg-green-accent text-black hover:brightness-95 active:scale-[0.98]"
+              : "border border-border bg-background text-foreground hover:bg-muted"
+          }`}
+        >
+          <span>{column.ctaLabel}</span>
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </a>
+      )}
+
+      <div className="mt-6 border-t border-border/80 pt-4 text-sm font-semibold text-foreground">
+        {column.bottomRow}
+      </div>
     </motion.div>
   );
 }

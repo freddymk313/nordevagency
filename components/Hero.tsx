@@ -1,164 +1,144 @@
 "use client";
+
 import { motion, type Variants } from "framer-motion";
-import { ArrowDown, ArrowRight, Star } from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
+import { HERO_CONTENT } from "@/content";
 
 const lineParent: Variants = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
   },
 };
 
 const lineChild: Variants = {
-  hidden: { y: 28, opacity: 0 },
-  show: { y: 0, opacity: 1, transition: { duration: 0.7, ease: "easeOut" } },
+  hidden: { y: 14, opacity: 0 },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
 };
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="grain relative flex min-h-screen items-center overflow-hidden bg-background md:pt-26"
+      className="relative flex min-h-[calc(100vh-112px)] items-center overflow-hidden bg-background py-16 sm:py-24"
     >
-      {/* Lueur radiale animée utilisant ton dégradé CSS */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        animate={{ opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ background: "var(--gradient-radial-glow)" }}
-      />
-
-      {/* Grille subtile adaptée à ta couleur de bordure */}
+      {/* Grille subtile */}
       <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.15]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--color-border-hero) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border-hero) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage:
-            "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+            "radial-gradient(ellipse at center, black 35%, transparent 76%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 text-center sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 text-center sm:px-6">
         <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-border bg-muted/70 px-4 py-1.5 text-xs font-medium text-[#525252] sm:text-sm"
+        >
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 shrink-0 rounded-full bg-green-accent"
+          />
+          <span className="truncate">{HERO_CONTENT.pill}</span>
+        </motion.div>
+
+        <motion.h1
           variants={lineParent}
           initial="hidden"
           animate="show"
-          className="font-display text-[clamp(2.75rem,8vw,6rem)] font-semibold leading-[1.02] tracking-tight"
+          className="font-display text-[clamp(34px,6vw,74px)] font-semibold leading-[1.04] tracking-[-0.025em]"
         >
-          <motion.div variants={lineChild} className="text-muted-foreground">
-            We build websites
-          </motion.div>
-          <motion.div variants={lineChild} className="text-muted-foreground">
-            that turn visitors
-          </motion.div>
-          <motion.div
+          <motion.span
             variants={lineChild}
-            className="relative inline-block text-foreground"
+            className="block text-foreground/55"
           >
-            into clients.
-            {/* Soulignement avec ton vert accentué */}
-            {/* <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 1.1, duration: 0.8, ease: "easeOut" }}
-              className="absolute -bottom-2 left-0 right-0 h-1.5 origin-left rounded-full bg-green-accent"
-            /> */}
-          </motion.div>
-        </motion.div>
+            {HERO_CONTENT.line1}
+          </motion.span>
+          <motion.span
+            variants={lineChild}
+            className="block text-foreground/55"
+          >
+            {HERO_CONTENT.line2}
+          </motion.span>
+          <motion.span
+            variants={lineChild}
+            className="block font-serif italic font-normal leading-[1.08] tracking-[-0.015em] text-foreground"
+          >
+            {HERO_CONTENT.line3}
+          </motion.span>
+        </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.6 }}
-          className="mx-auto mt-8 max-w-xl text-balance font-sans text-base text-muted-foreground sm:text-lg"
+          transition={{ delay: 0.28, duration: 0.45, ease: "easeOut" }}
+          className="mx-auto mt-7 max-w-[620px] text-balance font-sans text-base leading-relaxed text-[#525252] sm:text-lg"
         >
-          Custom-built web experiences for ambitious businesses. Fast delivery,
-          zero compromise.
+          {HERO_CONTENT.subtitle}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+          transition={{ delay: 0.38, duration: 0.45, ease: "easeOut" }}
+          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
         >
-          {/* Bouton principal avec ton Vert et son animation de Glow */}
-          {/* <a
-            href="#contact"
-            className="group animate-pulse-glow-green font-display inline-flex items-center justify-center gap-2 rounded-lg bg-green-accent px-7 py-3.5 text-base font-bold text-black transition-transform hover:scale-105"
-          >
-            
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a> */}
-
-          <Link
-            href="https://docs.google.com/forms/d/e/1FAIpQLSeANskah7oNVZDwlBytWpwfHUOH3zgCQFAW4iUqfUwqcgn7dQ/viewform?usp=header"
+          <a
+            href={HERO_CONTENT.primaryCtaHref}
             target="_blank"
             rel="noopener noreferrer"
+            className="group flex min-h-[52px] items-center justify-center gap-3.5 rounded-full bg-green-accent py-2 pl-6 pr-2.5 font-display text-sm font-semibold text-black transition-all duration-200 hover:brightness-95 active:scale-[0.98] sm:text-base"
           >
-            <button
-              // className="bg- text-sm text-white pl-8 pr-2 py-2 rounded-full hover:bg-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1  group"
-              className="*animate-pulse-glow-green font-display flex items-center gap-4 justify-center rounded-full bg-green-accent pl-6 py-2 md:py-2.5 pr-3.5 text-sm font-bold text-black transition-transform *hover:scale-105 active:scale-95"
-            >
-              <span className="">Start Your Project</span>
-              <span className="bg-background w-10 h-10 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
-                <svg
-                  className="w-5 h-5 group-hover:translate-x-0.5 transition-transform"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                  />
-                </svg>
-              </span>
-            </button>
-          </Link>
+            <span>{HERO_CONTENT.primaryCtaLabel}</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-black transition-colors group-hover:bg-neutral-100">
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </span>
+          </a>
 
           <Link
-            href="#portfolio"
-            className="inline-flex items-center justify-center rounded-full border border-border bg-transparent px-7 py-4 text-base font-semibold text-foreground transition-colors hover:bg-background"
+            href={HERO_CONTENT.secondaryCtaHref}
+            className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-border bg-background px-7 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted sm:text-base"
           >
-            See Our Work
+            {HERO_CONTENT.secondaryCtaLabel}
           </Link>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-muted-foreground sm:text-sm"
+          transition={{ delay: 0.48, duration: 0.45, ease: "easeOut" }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-[#525252] sm:text-sm"
         >
-          <span className="inline-flex items-center gap-1.5">
-            {/* Étoile utilisant ton vert */}
-            <Star className="h-3.5 w-3.5 fill-green-accent text-green-accent" />
-            Trusted by 50+ businesses worldwide
-          </span>
-          <span className="hidden opacity-25 sm:inline">|</span>
-          <span>Delivered in under 14 days</span>
+          {HERO_CONTENT.trustItems.map((item) => (
+            <span key={item} className="inline-flex items-center gap-2">
+              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-green-accent/20 text-green-accent-deep">
+                <Check className="h-3 w-3 stroke-[2.5]" />
+              </span>
+              <span>{item}</span>
+            </span>
+          ))}
         </motion.div>
       </div>
 
-      {/* Flèche de scroll utilisant ta couleur de texte secondaire */}
-      <motion.a
-        href="#trust"
-        aria-label="Scroll down"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 1, 0.5] }}
-        transition={{ delay: 2, duration: 2, repeat: Infinity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground"
+      <a
+        href="#realisations"
+        aria-label="Découvrir nos réalisations"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full p-2 text-[#525252] transition-colors hover:text-foreground sm:inline-flex"
       >
-        <ArrowDown className="h-5 w-5" />
-      </motion.a>
+        <ArrowDown className="h-4 w-4" />
+      </a>
     </section>
   );
 }

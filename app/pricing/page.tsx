@@ -1,8 +1,5 @@
-import Pricing from '@/components/Pricing'
-import React from 'react'
+import { redirect } from "next/navigation";
 
 export default function PricingPage() {
-  return (
-    <Pricing />
-  )
+  redirect("/#tarifs");
 }

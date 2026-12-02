@@ -1,0 +1,228 @@
+ROLE
+You are a senior front-end designer-developer. Build a one-page landing page for "Nordev Agency" in React + Tailwind CSS (if Tailwind is unavailable, use plain CSS with the same tokens). Use lightweight CSS transitions or Framer Motion for animation. The page language is FRENCH (lang="fr"). All page text below is in French and must be used EXACTLY as written: same words, same capitalization, same punctuation. Everything else in this brief is in English instruction.
+
+ABSOLUTE RULES (never break)
+1. Do NOT decide anything yourself. Every color, size, spacing, radius, position, font and text is specified below. If something is not specified, use the simplest neutral option (no decoration) and do not add anything.
+2. Do NOT add, remove, reorder or rename sections. Do NOT rewrite, translate, shorten or "improve" any text.
+3. Do NOT invent any number, review, testimonial, client logo, rating, counter, badge or scarcity claim. The only numbers allowed are those written in this brief.
+4. No emojis. No stock photos. No icon packs except the simple inline SVG icons described (check, cross, arrow, plus, WhatsApp, menu).
+5. Only ONE goal for the page: open WhatsApp. Every action button opens the WhatsApp link (see LINKS). No forms, no Google Form.
+6. French typography: use a non-breaking space before : ; ? ! and inside « guillemets ».
+7. Keep content in a separate file (content.ts) so texts and prices can be edited without touching components.
+8. Performance: lazy-load images, use WebP/AVIF if possible, no heavy libraries, no autoplay video. Must feel fast on slow mobile connections.
+
+DESIGN TOKENS
+Colors:
+--bg: #F7F7F5 (page background)
+--surface: #FFFFFF (cards)
+--ink: #0A0A0A (headings, dark elements)
+--ink-2: #4A4A4A (body text)
+--muted: #6B6B6B (captions, secondary text)
+--line: #E7E7E3 (all 1px borders)
+--accent: #00D26A (primary green; replace with brand hex if different: [BRAND_GREEN_HEX])
+--accent-dark: #00A855 (gradient start, check icons)
+--accent-soft: #E6FAEF (soft pills, hover backgrounds)
+Font: --font: "Inter", system-ui, sans-serif (Google Fonts, weights 400, 500, 600, plus italic 500). Use ONLY this font.
+Type scale (desktop ≥1280px / tablet 768–1279 / mobile <768):
+- H1: 80px / 60px / 40px, line-height 1.0, letter-spacing -0.045em, weight 500, color --ink
+- H2: 56px / 44px / 34px, line-height 1.05, letter-spacing -0.04em, weight 500, color --ink
+- H3 (card titles): 24px / 24px / 22px, line-height 1.2, letter-spacing -0.02em, weight 500
+- Body large: 20px / 19px / 18px, line-height 1.5, color --ink-2
+- Body: 16px, line-height 1.55, color --ink-2
+- Small: 14px, color --muted
+- Italic emphasis inside headings (<em>): italic, weight 500, color --muted (on dark backgrounds: #A3A3A3)
+- Gradient text (used only in H1 on "quelques minutes"): background linear-gradient(90deg, #00A855, #00D26A, #5BE8A0), -webkit-background-clip:text, color transparent
+Layout:
+- Container: max-width 1280px, centered, horizontal padding 32px desktop / 24px tablet / 20px mobile
+- Section vertical padding: 120px desktop / 96px tablet / 72px mobile
+- Two 1px vertical guide lines (color --line), full page height, at the outer edges of the container (left: calc(50% - 656px), right: calc(50% + 656px)). Hidden below 1280px.
+Radii: cards 24px, big panels 32px, images 20px, buttons and pills 999px.
+Shadows: cards "0 1px 2px rgba(10,10,10,0.04), 0 8px 24px rgba(10,10,10,0.04)". Highlighted card "0 12px 40px rgba(10,10,10,0.10)". No other shadows.
+Buttons (all 18px, weight 500, no uppercase):
+- PRIMARY (L): height 56px, padding 0 8px 0 28px, background --accent, text --ink, radius 999, flex, gap 16px, with a trailing circle 40x40 background --ink containing a white arrow-right icon (18px, stroke 2). Hover: translateY(-1px) + shadow "0 8px 24px rgba(0,210,106,0.35)", transition 200ms.
+- PRIMARY (S, used in nav and cards): height 44px, padding 0 20px, 15px text, same colors, no circle.
+- SECONDARY (L): height 56px, padding 0 28px, background #FFFFFF, border 1px solid --line, text --ink. Hover: border-color --ink.
+- SECONDARY (S): height 44px, padding 0 20px, 15px text.
+Animation: sections fade in on scroll (opacity 0→1, translateY 16px→0, 500ms ease-out, once, 60ms stagger between children). Respect prefers-reduced-motion (disable all animation).
+
+LINKS
+WHATSAPP_URL = https://wa.me/243991040032?text=Bonjour%20Nordev%2C%20je%20souhaite%20un%20diagnostic%20gratuit%20pour%20mon%20entreprise.
+Plan buttons use the same number with a different prefilled text: "Bonjour Nordev, je suis intéressé par le forfait Essentiel." / "…le forfait Pro." / "…le forfait Business." Quote button: "Bonjour Nordev, je souhaite un devis pour un site web, une application mobile ou un SaaS." Pilot button: "Bonjour Nordev, je souhaite devenir entreprise pilote."
+All CTA buttons open in a new tab (target=_blank, rel="noopener").
+
+BACKGROUND OF PAGE
+body background --bg. Smooth scroll. Anchor offset 96px for the sticky nav.
+
+=========== SECTIONS (in this exact order) ===========
+
+SECTION 0: ANNOUNCEMENT BAR (not sticky)
+- Full width, height 44px, background --ink, text white 14px weight 500, centered, flex, gap 16px.
+- Items: [green dot 8px, --accent] "Diagnostic gratuit" · "Réponse sous 72 h" · "Paiement par Mobile Money, virement ou carte". Separator between items: 4px dot #6B6B6B.
+- Mobile: show only "Diagnostic gratuit" and "Réponse sous 72 h".
+
+SECTION 1: NAVIGATION (sticky top:0, z-index 50)
+- Height 80px, background rgba(247,247,245,0.85) with backdrop-filter blur(12px). Bottom border 1px --line appears only after scrolling 8px.
+- Left: logo-black.png, height 36px.
+- Links start 56px to the right of the logo, gap 40px, 16px weight 500, color --ink-2, hover --ink: "Offre" (#offre), "Tarifs" (#tarifs), "Comment ça marche" (#processus), "Réalisations" (#realisations), "FAQ" (#faq).
+- Right: PRIMARY (S) button "Diagnostic gratuit" (WHATSAPP_URL).
+- Below 1024px: links hidden; right side shows the PRIMARY (S) button plus a hamburger button (44x44, border 1px --line, radius 999). Hamburger opens a full-screen panel (background --bg) with the five links as 32px/500 text stacked with gap 24px, and the PRIMARY (L) button at the bottom.
+
+SECTION 2: HERO (id="hero")
+- Background decoration (position absolute, z-index -1, section overflow hidden, pointer-events none): three blurred circles.
+  A: 560x560, left -160px, top 80px, background #BDF2D5, opacity 0.55, blur(140px).
+  B: 680x680, right -200px, top 160px, background #A8F0C8, opacity 0.45, blur(150px).
+  C: 420x420, right 8%, top 480px, background #FFE3CC, opacity 0.55, blur(130px).
+- Padding: top 64px, bottom 96px. Content left-aligned inside the container.
+- Pill (margin-bottom 32px): height 40px, padding 0 16px, background #FFFFFF, border 1px --line, radius 999, flex, gap 10px, 14px text --ink-2. Content: green dot 8px (--accent) + "Diagnostic gratuit · Réponse sous 72 h".
+- H1, max-width 1100px, on desktop with forced line breaks:
+  Line 1: "Vos devis, factures et suivis"
+  Line 2: "prêts en <gradient>quelques minutes</gradient>,"
+  Line 3: "sans erreurs."
+  (On tablet/mobile let the text wrap naturally.)
+- Subtitle, margin-top 32px, max-width 640px, Body large: "Nous digitalisons vos processus et automatisons vos tâches répétitives grâce à l'IA. Une solution sur mesure, en service en 7 à 21 jours, à partir de 35 $/mois."
+- Button row, margin-top 48px, flex, gap 16px (stacked full-width on mobile): PRIMARY (L) "Demander mon diagnostic gratuit" (WHATSAPP_URL) + SECONDARY (L) "Voir nos réalisations" (#realisations).
+- Trust row, margin-top 28px, flex wrap, gap 12px 28px, 15px --ink-2, each item preceded by a green check icon (16px, stroke --accent-dark, stroke-width 2.5):
+  "Diagnostic gratuit" / "Paiement sécurisé : Mobile Money, virement, carte" / "Corrigé ou remboursé"
+- Visual strip, margin-top 80px: container-wide panel with background rgba(255,255,255,0.6), border 1px --line, radius 32px, padding 20px. Inside: a grid of 3 equal columns, gap 20px, each card height 380px (240px on mobile, stacked 1 column showing only the first two), radius 20px, overflow hidden, images object-fit cover: kaziup.png, funda-online.png, unco-chi.png.
+  Floating pill on the FIRST card, top 20px left 20px, background rgba(255,255,255,0.85) with blur(10px), radius 16px, padding 12px 16px, flex gap 12px: a 36x36 rounded-8px green square (--accent) with a black check icon, then two lines: "Diagnostic livré" (15px, weight 600, --ink) and "sous 72 heures" (13px, --muted).
+
+SECTION 3: PROJECT LOGOS STRIP
+- Padding 56px 0, border-top and border-bottom 1px --line.
+- Centered label, 14px --muted: "Projets réalisés par Nordev"
+- Row centered, gap 64px, margin-top 24px: logo-funda.png, logo-kaziup.png, logo-unco.png, each height 28px, grayscale, opacity 0.7. If a logo file is missing, show the project name as text (20px, weight 600, --muted): "Funda Online", "KaziUp", "Unco Chi". No other logos, ever.
+
+SECTION 4: THREE WAYS (id="offre")
+- H2 centered, max-width 900px: "Trois façons de digitaliser. <em>Un choix évident.</em>"
+- Grid margin-top 64px: 3 columns, gap 24px, align-items stretch (1 column, gap 20px on mobile). Cards: radius 24px, padding 40px, min-height 600px, flex column.
+- Card 1 (side card): background transparent, border 1px --line.
+  Label 16px --muted: "Freelancer isolé"
+  Big line (32px, weight 500, letter-spacing -0.03em, --ink, margin-top 16px): "Un livrable, puis il disparaît"
+  Sub (16px --muted, margin-top 8px): "Délai incertain, aucun suivi"
+  Divider 1px --line, margin 28px 0.
+  List (cross icon 16px, stroke #9A9A9A, text 16px --ink-2, gap 14px): "Aucune analyse de votre activité" / "Pas de formation de vos équipes" / "Aucun suivi après la livraison" / "Aucune garantie écrite"
+  Bottom (margin-top auto, flex space-between, border-top 1px --line, padding-top 20px): "Tranquillité d'esprit" (15px --muted) and a pill "Faible" (background #F0F0EC, padding 6px 14px, 14px weight 500).
+- Card 2 (highlighted): background #FFFFFF, border 2px solid --ink, shadow "highlighted", position relative. Badge centered on the top border (top -16px): background --ink, text white, 13px weight 500, padding 8px 16px, radius 999: "Meilleur choix".
+  Label: "Nordev Agency"
+  Big line: "à partir de 35 $/mois"
+  Sub: "Diagnostic gratuit sous 72 h"
+  List (green check icons): "Analyse de votre façon de travailler" / "Solution sur mesure, testée avant la mise en service" / "Formation de vos agents" / "Support WhatsApp et évolutions" / "Corrigé ou remboursé"
+  Under the list: PRIMARY (S) button full width "Demander mon diagnostic".
+  Bottom row: "Tranquillité d'esprit" + pill "Totale" (background --accent-soft, text #00703A).
+- Card 3 (side card, same style as Card 1):
+  Label: "Grande agence"
+  Big line: "Budget élevé, délais longs"
+  Sub: "Surtout orientée sites vitrines"
+  List (cross icons): "Des semaines d'appels et de validations" / "Un budget souvent hors de portée d'une PME" / "Peu adaptée à votre réalité" / "Les modifications sont souvent facturées en plus"
+  Bottom: "Tranquillité d'esprit" + pill "Coûteuse".
+
+SECTION 5: THE PROBLEM
+- Two columns (5/12 and 7/12), gap 64px, align-items start (stacked on tablet/mobile).
+- Left: H2 "Votre entreprise perd du temps <em>chaque jour.</em>" Then paragraph, margin-top 28px, 22px/1.4, --ink: "Les dirigeants voient l'intérêt du numérique et de l'IA, mais personne ne les accompagne pour s'y mettre. <strong>Nous sommes cet accompagnement.</strong>"
+- Right: 2x2 grid, gap 20px (1 column on mobile). Cards: background #FFFFFF, border 1px --line, radius 20px, padding 28px, min-height 200px. Each: number "01" (14px, monospace, --muted), title (22px/1.2, weight 500, margin-top 24px), text (16px --ink-2, margin-top 12px).
+  01 "Des devis refaits à la main" / "Chaque devis est retapé sur Excel ou Word, avec le risque d'une erreur de prix."
+  02 "Des factures qui partent en retard" / "L'argent rentre plus tard parce que la facture n'est pas prête à temps."
+  03 "Des stocks suivis sur papier" / "Impossible de savoir en un coup d'œil ce qu'il reste vraiment."
+  04 "Des rapports faits à la main" / "Des heures perdues chaque semaine à rassembler des chiffres."
+
+SECTION 6: WHAT YOU GET
+- H2 centered, max-width 900px: "Une solution complète, <em>pas juste un logiciel.</em>"
+- Subtitle centered, Body large, margin-top 20px: "Analyse, mise en place, formation et suivi : tout est livré ensemble."
+- Grid margin-top 64px: 3 columns x 2 rows, gap 20px (2 columns tablet, 1 mobile). Cards: background #FFFFFF, border 1px --line, radius 24px, padding 32px, min-height 260px, flex column. Each: number badge (36x36 circle, background #F0F0EC, 14px weight 600, "01") ; title H3 margin-top auto-less: margin-top 40px ; text Body margin-top 12px.
+  01 "Analyse de votre fonctionnement" / "Nous étudions comment votre entreprise travaille vraiment, avant de proposer quoi que ce soit."
+  02 "Solution sur mesure" / "Devis et factures, suivi des commandes, gestion des stocks : l'outil adapté à vos besoins réels."
+  03 "Mise en place et tests" / "Nous installons, testons et corrigeons avant la mise en service."
+  04 "Formation de vos agents" / "Vos équipes savent l'utiliser dès le premier jour."
+  05 "Hébergement et support WhatsApp" / "Une question ? Vous nous écrivez, nous répondons."
+  06 "Évolutions continues" / "Votre outil grandit avec votre entreprise."
+
+SECTION 7: PRICING (id="tarifs")
+- H2 centered: "Pas de gros investissement. <em>Un abonnement simple.</em>"
+- Subtitle centered, Body large, margin-top 20px: "Payez par Mobile Money, virement ou carte. Engagement minimum de 3 mois."
+- Grid margin-top 64px: 4 columns, gap 20px, align-items stretch (2 columns tablet, 1 column mobile). Cards: background #FFFFFF, border 1px --line, radius 24px, padding 32px, flex column, min-height 640px. Structure in each card: plan name (18px, weight 600) ; price (56px, weight 500, letter-spacing -0.04em, margin-top 20px) followed by "/mois" (18px --muted) except the free plan ; description (15px --muted, margin-top 12px, min-height 48px) ; button (margin-top 24px, full width) ; divider 1px --line (margin 28px 0) ; feature list (green check icons, 15px --ink-2, gap 12px).
+- Card A "Diagnostic": price "Gratuit"; description "Savoir par où commencer."; SECONDARY (S) "Demander mon diagnostic" (WHATSAPP_URL); features: "Appel de 30 minutes" / "Plan d'action d'une page" / "Réponse sous 72 h" / "Sans engagement".
+- Card B "Essentiel": price "35 $"; description "Résoudre un problème précis : vos devis et factures."; SECONDARY (S) "Choisir Essentiel"; features: "1 outil en service (devis et factures)" / "Hébergement inclus" / "Support WhatsApp" / "Engagement de 3 mois".
+- Card C "Pro" (highlighted): border 2px solid --ink, shadow "highlighted". Badge top-left inside card (position absolute, top 24px, right 24px): background --accent, text --ink, 13px weight 600, padding 6px 12px, radius 999: "Le plus choisi". Price "65 $"; description "Plusieurs processus reliés entre eux."; PRIMARY (S) "Choisir Pro"; features: "Tout ce qui est dans Essentiel" / "Suivi des commandes ou des stocks" / "Formation de vos agents" / "Engagement de 3 mois".
+- Card D "Business": price "100 $"; description "Une entreprise qui veut tout suivre."; SECONDARY (S) "Choisir Business"; features: "Tout ce qui est dans Pro" / "Rapports automatiques" / "Support prioritaire" / "Évolutions de l'outil" / "Engagement de 3 mois".
+- Below the grid, centered, margin-top 48px: Body text "Besoin d'un site web, d'une application mobile ou d'un SaaS sur mesure ?" then SECONDARY (S) button "Demander un devis" (margin-top 16px).
+- Payment row, centered, margin-top 40px, flex wrap gap 10px: four text pills (height 36px, padding 0 16px, border 1px --line, radius 999, background #FFFFFF, 14px --ink-2): "Mobile Money", "Virement", "Visa", "Mastercard". Under it, 14px --muted: "Prix en dollars US, par mois."
+
+SECTION 8: GUARANTEE
+- A single panel inside the container: background --ink, radius 32px, padding 96px 64px (64px 24px mobile), centered text, position relative, overflow hidden. Decoration: one blurred circle 420x420, background --accent, opacity 0.18, blur(120px), at top center.
+- H2 (color white, max-width 880px, centered): "Satisfait, ou on corrige. <em>Toujours pas ? On vous rembourse.</em>"
+- Paragraph (20px/1.5, color #CFCFCF, max-width 720px, margin-top 28px): "Si la solution livrée ne correspond pas à ce qui a été convenu dans la proposition, nous la corrigeons sans frais. Si elle ne fonctionne toujours pas, nous vous remboursons."
+- PRIMARY (L) button "Demander mon diagnostic gratuit", margin-top 40px.
+- Small text (14px, #A3A3A3, margin-top 20px): "Conditions détaillées dans la proposition remise après le diagnostic."
+
+SECTION 9: PROCESS (id="processus")
+- H2 centered: "Un processus simple, <em>en quatre étapes.</em>"
+- Grid margin-top 64px: 4 columns, gap 24px (stacked vertically on mobile with a 1px vertical --line connecting the numbers). On desktop a horizontal 1px --line runs behind the number circles at their vertical center.
+- Each step: circle 56x56, background #FFFFFF, border 1px --line, 16px weight 600 number, centered ; H3 margin-top 28px ; text Body margin-top 12px ; time pill (margin-top 20px, background --accent-soft, color #00703A, 14px weight 500, padding 6px 14px, radius 999).
+  01 "Diagnostic gratuit" / "Un appel de 30 minutes pour comprendre votre fonctionnement et vos priorités." / pill "Sous 72 h"
+  02 "Proposition sur mesure" / "Vous recevez un plan d'action clair avec le prix mensuel, sans engagement." / pill "Sous 72 h"
+  03 "Mise en place et tests" / "Nous construisons, testons et ajustons votre solution." / pill "7 à 21 jours"
+  04 "Formation et suivi" / "Vos agents sont formés, et nous restons disponibles sur WhatsApp." / pill "En continu"
+- Centered PRIMARY (L) button below, margin-top 56px: "Demander mon diagnostic gratuit".
+
+SECTION 10: WORK (id="realisations")
+- H2 centered: "Des projets réels, <em>en ligne aujourd'hui.</em>"
+- Grid margin-top 64px: 2 columns x 2 rows, gap 24px (1 column mobile). Project cards: background #FFFFFF, border 1px --line, radius 24px, padding 16px. Image: aspect-ratio 16/10, radius 16px, object-fit cover. Below image (padding 20px 12px 12px): tag "Développement web" (13px --muted) ; name (24px, weight 500, margin-top 8px) ; link "Voir le site ↗" (15px weight 500, --ink, underline on hover).
+  1: "KaziUp" (kaziup.png) → https://kazi-up.vercel.app/
+  2: "Funda Online" (funda-online.png) → https://funda-online.vercel.app/
+  3: "Unco Chi" (unco-chi.png) → https://unco-chi.vercel.app/
+  4 (placeholder card): border 1.5px dashed --line, background transparent, no image, flex column centered, min-height 360px, centered text: title (24px, weight 500) "Votre entreprise pourrait être la prochaine." then SECONDARY (S) button "Parlons de votre projet" (WHATSAPP_URL).
+
+SECTION 11: PILOT PROGRAM (replaces testimonials; no fake reviews)
+- Panel: background #FFFFFF, border 1px --line, radius 32px, padding 64px (32px mobile). Two columns (1.2fr / 1fr), gap 64px, align-items center (stacked on tablet/mobile).
+- Left: H2 (44px desktop): "Nous cherchons nos <em>3 premières entreprises pilotes.</em>" ; paragraph Body large margin-top 24px: "Diagnostic et mise en place à tarif préférentiel, en échange de votre retour d'expérience honnête." ; PRIMARY (L) button margin-top 36px "Devenir entreprise pilote".
+- Right: three stacked slots, gap 12px. Each slot: height 76px, border 1.5px dashed --line, radius 16px, padding 0 24px, flex space-between, centered vertically: left text "Place pilote 1" (16px weight 500), right small pill (background --accent-soft, color #00703A, 13px weight 500, padding 6px 12px) "Disponible". Slots 2 and 3 same with "Place pilote 2" / "Place pilote 3".
+- Build the section data-driven: a `testimonials` array in content.ts, EMPTY by default. When the array has items, render testimonial cards instead of slots (card: photo 48px circle, full name 16px weight 600, company 14px --muted, text 18px/1.5, date 13px --muted). Do NOT add any testimonial yourself.
+
+SECTION 12: FOUNDER
+- Two columns (5/12 and 7/12), gap 80px, align-items center (stacked on mobile, photo first).
+- Left: founder.jpg, aspect-ratio 4/5, radius 24px, object-fit cover, border 1px --line.
+- Right: H2 (44px): "Derrière Nordev, <em>une équipe qui vous connaît.</em>" ; paragraph Body large margin-top 24px: "Nous sommes une agence qui construit des outils numériques pour les entreprises africaines. Notre conviction : la technologie est devenue indispensable, elle doit être accessible à tous." ; signature margin-top 32px: "Freddy Mbuya" (18px, weight 600, --ink) and below "Co-fondateur, Nordev Agency" (15px --muted).
+
+SECTION 13: FAQ (id="faq")
+- Two columns (4/12 and 8/12), gap 80px (stacked on tablet/mobile).
+- Left (position sticky, top 120px): H2 (44px) "Questions, <em>réponses.</em>" ; text Body margin-top 20px: "Une autre question ? Écrivez-nous sur WhatsApp." ; SECONDARY (S) button margin-top 24px "Écrire sur WhatsApp".
+- Right: accordion. Item: border-bottom 1px --line (first item also border-top), padding 28px 0. Question row: flex space-between, text 22px/1.3 weight 500, plus icon 24px that rotates 45° when open. Answer: 17px/1.6 --ink-2, max-width 640px, margin-top 16px, animated height 250ms. First item open by default; one open at a time.
+  Q1 "Nordev est-elle sérieuse ?" A: "Nordev est une agence de développement web et mobile qui a déjà mis en ligne plusieurs projets, visibles dans la section Réalisations. Le diagnostic est gratuit et sans engagement : vous pouvez nous juger avant de payer quoi que ce soit."
+  Q2 "Combien ça coûte vraiment ?" A: "De 35 à 100 $ par mois selon le forfait, avec un engagement minimum de 3 mois. Le diagnostic est gratuit. Les sites web, applications mobiles et SaaS sur mesure sont proposés sur devis."
+  Q3 "Comment puis-je payer ?" A: "Par Mobile Money, virement bancaire ou carte. Nous vous indiquons les détails dans la proposition."
+  Q4 "Que comprend le diagnostic gratuit ?" A: "Un appel de 30 minutes pour comprendre votre fonctionnement, puis un plan d'action d'une page avec la solution recommandée et son prix. Vous êtes libre de nous confier la mise en place ou non."
+  Q5 "Combien de temps avant que ça fonctionne ?" A: "Vous recevez votre plan d'action sous 72 h après le premier échange. La première solution est en service sous 7 à 21 jours selon le forfait."
+  Q6 "Que se passe-t-il après les 3 mois ?" A: "Votre abonnement continue chaque mois, et vous pouvez l'arrêter à tout moment après la période minimale."
+  Q7 "Et si je ne suis pas satisfait ?" A: "Nous corrigeons sans frais. Si la solution ne fonctionne toujours pas, nous vous remboursons."
+  Q8 "Mes données sont-elles en sécurité ?" A: "Vos données restent les vôtres et ne sont jamais revendues ni partagées. L'accès à votre outil est protégé par des identifiants personnels."
+  Q9 "Dois-je acheter du matériel ?" A: "Non. Un téléphone ou un ordinateur avec accès à internet suffit."
+  Q10 "Cela fonctionne-t-il avec une connexion limitée ?" A: "Nous concevons des outils légers, pensés pour fonctionner même avec une connexion faible."
+
+SECTION 14: FINAL CTA
+- Panel inside the container: background #FFFFFF, border 1px --line, radius 32px, padding 112px 32px (72px 24px mobile), centered, position relative, overflow hidden. Decoration: blurred circle 480x480, background #BDF2D5, opacity 0.5, blur(140px), centered behind the text.
+- H2 (64px desktop, max-width 900px): "Prêt à gagner du temps <em>dès cette semaine ?</em>"
+- PRIMARY (L) button, margin-top 40px: "Demander mon diagnostic gratuit".
+- Small line, margin-top 20px, 15px --muted: "Diagnostic gratuit · Réponse sous 72 h · Sans engagement"
+
+SECTION 15: FOOTER
+- Background --bg, border-top 1px --line, padding 80px 0 40px.
+- Four columns (2fr 1fr 1fr 1fr; 1 column mobile), gap 48px.
+  Col 1: logo-black.png height 32px ; text 15px --muted max-width 320px margin-top 20px: "Nous digitalisons vos processus et automatisons vos tâches répétitives grâce à l'IA."
+  Col 2: heading "Explorer" (14px weight 600, --ink) ; links (15px --muted, hover --ink, gap 12px): "Offre", "Tarifs", "Comment ça marche", "Réalisations", "FAQ".
+  Col 3: heading "Contact" ; "nordevagency@gmail.com" (mailto) ; "+243 991 040 032" (WhatsApp link).
+  Col 4: heading "Suivez-nous" ; "Instagram @nordevagency" → https://instagram.com/nordevagency
+- Bottom row, margin-top 64px, padding-top 24px, border-top 1px --line, flex space-between (stacked mobile), 14px --muted: left "© 2026 Nordev Agency. Tous droits réservés." ; right two links "Mentions légales" and "Confidentialité" (each opens a simple modal with a short placeholder text "[À REMPLIR]").
+
+SECTION 16: FIXED ELEMENTS
+- Floating WhatsApp button: 60x60 circle, background --ink, white WhatsApp icon 28px, position fixed bottom 24px right 24px, z-index 60, shadow "highlighted", with a green dot 14px (--accent, 2px white border) at its top-right. Opens WHATSAPP_URL. Hidden on mobile (<768px).
+- Mobile sticky bottom bar (<768px only): height 72px, background rgba(255,255,255,0.92) with blur(12px), border-top 1px --line, padding 12px 20px, containing a full-width PRIMARY (S, height 48px) button "Diagnostic gratuit". Add 72px bottom padding to the page so nothing is hidden.
+
+RESPONSIVE SUMMARY
+Desktop ≥1280px, tablet 768–1279px, mobile <768px. Mobile: single column everywhere, buttons full width, section padding 72px 20px, minimum touch target 44px, no horizontal scroll at 360px width.
+
+SEO / META
+<title>: "Nordev Agency · Digitalisation et automatisation pour entreprises africaines"
+meta description: "Vos devis, factures et suivis prêts en quelques minutes. Diagnostic gratuit sous 72 h, solutions à partir de 35 $/mois."
+Add Open Graph tags (title, description, type website), theme-color #F7F7F5, favicon from logo. Semantic HTML (one h1, sections with ids, buttons vs links correct), alt text in French on all images.
+
+DELIVERABLE
+Complete, working, deployable site (Vercel-ready) with components per section and a single content.ts file. After building, list any asset you could not find and any place where you used a fallback. Do not change anything else.
