@@ -60,9 +60,6 @@ export default function Portfolio() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#525252] sm:text-sm">
-            {PROJECTS_CONTENT.label}
-          </p>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
             <span className="text-foreground/55">Réalisations récentes.</span>{" "}
             <span className="font-serif italic font-normal text-foreground">

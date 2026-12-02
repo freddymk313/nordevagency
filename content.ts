@@ -131,7 +131,7 @@ export const HERO_CONTENT = {
   line3: "sans erreurs.",
   subtitle:
     "Nous digitalisons vos processus et automatisons vos tâches répétitives grâce à l'IA. Une solution sur mesure, en service en 7 à 21 jours, à partir de 35\u00A0$/mois.",
-  primaryCtaLabel: "Demander mon diagnostic gratuit",
+  primaryCtaLabel: "Diagnostic gratuit",
   primaryCtaHref: WHATSAPP_URL,
   secondaryCtaLabel: "Voir nos réalisations",
   secondaryCtaHref: "#realisations",
@@ -143,7 +143,6 @@ export const HERO_CONTENT = {
 };
 
 export const PROJECTS_CONTENT = {
-  label: "Projets réalisés par Nordev",
   cards: [
     {
       id: "kaziup",
@@ -315,21 +314,6 @@ export const PRICING_CONTENT = {
   subtitle:
     "Payez par Mobile Money, virement ou carte. Engagement minimum de 3 mois.",
   tiers: [
-    {
-      id: "diagnostic",
-      name: "Diagnostic",
-      price: "Gratuit",
-      description: "Savoir par où commencer.",
-      cta: "Demander mon diagnostic",
-      href: WHATSAPP_URL,
-      highlighted: false,
-      features: [
-        "Appel de 30 minutes",
-        "Plan d'action d'une page",
-        "Réponse sous 72\u00A0h",
-        "Sans engagement",
-      ],
-    },
     {
       id: "essentiel",
       name: "Essentiel",

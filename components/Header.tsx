@@ -32,7 +32,7 @@ export default function Header() {
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="sticky top-0 inset-x-0 z-50"
+      className=""
     >
       <div
         className={`relative backdrop-blur-md transition-all duration-200 ${

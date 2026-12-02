@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className="antialiased overflow-x-clip pb-[72px] md:pb-0">
+      <body className="antialiased overflow-x-clip">
         {children}
       </body>
     </html>

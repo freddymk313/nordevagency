@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ArrowRight } from "lucide-react";
@@ -8,56 +9,68 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-24 sm:py-32 bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <section
+      id="faq"
+      className="relative border-t border-border bg-background py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] tracking-tight">
-              <span className="text-muted-foreground">
+            <h2 className="font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl">
+              <span className="text-foreground/55">
                 {FAQ_CONTENT.headingMuted}
-              </span>
-              <span className="text-foreground">
+              </span>{" "}
+              <span className="font-serif italic font-normal text-foreground">
                 {FAQ_CONTENT.headingHighlight}
               </span>
             </h2>
 
-            <p className="mt-5 font-sans text-base sm:text-lg leading-relaxed text-[#5F5F5F]">
-              {FAQ_CONTENT.subtitle}
-            </p>
+            {FAQ_CONTENT.subtitle && (
+              <p className="mt-5 font-sans text-base leading-relaxed text-[#525252] sm:text-lg">
+                {FAQ_CONTENT.subtitle}
+              </p>
+            )}
 
             <div className="mt-8">
               <a
                 href={FAQ_CONTENT.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border bg-background px-7 py-3 text-sm font-bold text-foreground transition-colors hover:border-green-accent hover:text-green-accent-deep"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-border bg-background px-6 py-3 font-display text-sm font-semibold text-foreground transition-colors hover:border-green-accent-deep hover:text-green-accent-deep"
               >
                 <span>{FAQ_CONTENT.ctaLabel}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
+          <div className="space-y-3.5 lg:col-span-7">
             {FAQ_CONTENT.items.map((item, i) => {
               const isOpen = openIndex === i;
+
               return (
                 <div
                   key={item.question}
-                  className="rounded-[2rem] border border-border bg-card overflow-hidden transition-colors"
+                  className={`overflow-hidden rounded-3xl border transition-colors duration-200 ${
+                    isOpen
+                      ? "border-green-accent/70 bg-card"
+                      : "border-border bg-card hover:border-border"
+                  }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="flex w-full min-h-[60px] items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    className="flex min-h-[60px] w-full items-center justify-between gap-4 px-6 py-5 text-left sm:px-7"
                   >
-                    <span className="font-display text-base sm:text-lg font-bold text-foreground">
+                    <span className="font-display text-base font-semibold text-foreground sm:text-lg">
                       {item.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#5F5F5F] transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-foreground" : ""
+                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? "rotate-180 text-green-accent-deep"
+                          : "text-[#525252]"
                       }`}
                     />
                   </button>
@@ -68,10 +81,10 @@ export default function Faq() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
+                        transition={{ duration: 0.22, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-border/50 px-6 sm:px-8 py-5 text-sm sm:text-base leading-relaxed text-[#5F5F5F]">
+                        <div className="border-t border-border/80 px-6 py-5 text-sm leading-relaxed text-[#525252] sm:px-7 sm:text-base">
                           {item.answer}
                         </div>
                       </motion.div>

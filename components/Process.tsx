@@ -1,45 +1,61 @@
 "use client";
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import SectionHeading from "./SectionHeading";
 import { PROCESS_CONTENT } from "@/content";
 
 export default function Process() {
   return (
     <section
       id="processus"
-      className="relative border-y border-border bg-background py-24 sm:py-32"
+      className="relative border-y border-border bg-background py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading
-          mutedTitle={PROCESS_CONTENT.headingMuted}
-          highlightTitle={PROCESS_CONTENT.headingHighlight}
-        />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
+            <span className="text-foreground/55">
+              {PROCESS_CONTENT.headingMuted}
+            </span>{" "}
+            <span className="font-serif italic font-normal text-foreground">
+              {PROCESS_CONTENT.headingHighlight}
+            </span>
+          </h2>
+        </div>
 
-        <div className="relative mt-20">
-          {/* connecting line desktop */}
-          <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-green-accent/40 to-transparent lg:block" />
+        <div className="relative mt-16">
+          {/* Ligne de liaison horizontale sur desktop avec le même vert */}
+          <div
+            aria-hidden="true"
+            className="absolute left-6 right-6 top-6 hidden h-px bg-gradient-to-r from-green-accent/20 via-green-accent to-green-accent/20 lg:block"
+          />
 
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {PROCESS_CONTENT.steps.map((s, i) => (
               <motion.div
                 key={s.number}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.1, duration: 0.55 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  delay: i * 0.08,
+                  duration: 0.45,
+                  ease: "easeOut",
+                }}
                 className="relative flex flex-col items-center text-center lg:items-start lg:text-left"
               >
-                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-green-accent/40 bg-background font-display text-lg font-bold text-green-accent-deep">
+                <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-green-accent bg-background font-serif italic text-xl font-normal text-green-accent-deep">
                   {s.number}
                 </div>
-                <h3 className="mt-6 font-display text-xl font-bold text-foreground">
+
+                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                   {s.title}
                 </h3>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#5F5F5F] flex-1">
+
+                <p className="mt-2.5 max-w-xs flex-1 text-sm leading-relaxed text-[#525252]">
                   {s.description}
                 </p>
-                <span className="mt-4 inline-flex items-center rounded-full border border-border bg-muted/60 px-3.5 py-1 text-xs font-medium text-[#5F5F5F]">
+
+                <span className="mt-4 inline-flex items-center rounded-full border border-border bg-muted/60 px-3.5 py-1 text-xs font-medium text-[#525252]">
                   {s.pill}
                 </span>
               </motion.div>
@@ -47,16 +63,16 @@ export default function Process() {
           </div>
         </div>
 
-        <div className="mt-16 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <a
             href={PROCESS_CONTENT.ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group font-display inline-flex min-h-[52px] items-center gap-4 justify-center rounded-full bg-green-accent pl-7 py-2.5 pr-3 text-sm sm:text-base font-bold text-black transition-transform hover:scale-105 active:scale-95"
+            className="group flex min-h-[52px] items-center justify-center gap-3.5 rounded-full bg-green-accent py-2 pl-6 pr-2.5 font-display text-sm font-semibold text-black transition-all duration-200 hover:brightness-95 active:scale-[0.98] sm:text-base"
           >
             <span>{PROCESS_CONTENT.ctaLabel}</span>
-            <span className="bg-background w-10 h-10 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors shrink-0">
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-black transition-colors group-hover:bg-neutral-100">
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </span>
           </a>
         </div>

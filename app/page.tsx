@@ -29,8 +29,7 @@ export default function Home() {
         <Pricing />
         <Guarantee />
         <Process />
-        <Testimonials />
-        <Founder />
+        {/* <Testimonials /> */}
         <Faq />
         <FinalCTA />
       </main>
