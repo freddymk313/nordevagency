@@ -34,29 +34,32 @@ export default function Navbar() {
       <div
         className={`relative *backdrop-blur-md transition-all duration-300 ${
           scrolled 
-            ? "bg-background border-none py-4" 
-            : "bg-transparent py-4"
+            ? "bg-background border-none py-3" 
+            : "bg-transparent py-3"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo - Utilise la font Syne définie dans ton CSS */}
           <Link href="/">
               <div className="flex items-center space-x-3">
+                {/* logo mobile */}
                 <div className="lg:hidden">
                   <Image
                     src="/logo/logo-1.jpg"
-                    height={48}
-                    width={48}
+                    height={40}
+                    width={40}
                     alt="Nordev Agency logo"
                     quality={100}
                   />
                 </div>
+                {/* logo desk */}
                 <div className="hidden lg:block">
                   <Image
                     src="/logo/logo-2.jpg"
                     height={230}
                     width={230}
                     alt="Nordev Agency logo"
+                     className="h-auto w-[195px] xl:w-[220px] rounded-md object-contain mix-blend-multiply"
                   />
                 </div>
               </div>
@@ -68,7 +71,7 @@ export default function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="group relative *text-sm font-medium text-foreground transition-colors hover:text-green-accent"
+                className="group relative text-sm font-medium text-foreground transition-colors hover:text-green-accent"
               >
                 {l.label}
                 {/* Ligne d'accentuation utilisant ton vert */}
@@ -77,24 +80,15 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* CTA - Utilise ton vert occasionnel et l'animation de glow */}
-          {/* <div className="hidden md:block">
-            <a
-              href="#contact"
-              className="animate-pulse-glow-green font-display inline-flex items-center justify-center rounded-full bg-green-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-105 active:scale-95"
-            >
-              Book a Call
-            </a>
-          </div> */}
           <Link href="#contact" className="hidden md:flex">
               <button 
               // className="bg- text-sm text-white pl-8 pr-2 py-2 rounded-full hover:bg-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1  group"
               className="animate-pulse-glow-green font-display flex items-center gap-4 justify-center rounded-full bg-green-accent pl-6 py-2 md:py-2.5 pr-3.5 text-sm font-bold text-black transition-transform hover:scale-105 active:scale-95"
               >
                 <span className="">Book a Call</span>
-                <span className="bg-white w-10 h-10 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
+                <span className="bg-white w-8 h-8 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
                   <svg
-                    className="w-5 h-5 group-hover:translate-x-0.5 transition-transform"
+                    className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { NextIntlClientProvider } from "next-intl";
+import TopBar from "@/components/Topbar";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({
       </head>
       <body className={`${poppins.variable} ${inter.variable} antialiased`}>
         <NextIntlClientProvider>
+          <TopBar />
           <Header />
           {children}
           <Footer />
