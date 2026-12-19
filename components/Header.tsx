@@ -10,6 +10,7 @@ const links = [
   { href: "#process", label: "Comment ça marche" },
   { href: "#portfolio", label: "Réalisations" },
   { href: "#pricing", label: "Tarifs" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {

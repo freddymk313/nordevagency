@@ -82,7 +82,13 @@ export default function Footer() {
               {FOOTER_CONTENT.exploreHeading}
             </h3>
             <ul className="space-y-2.5">
-              {FOOTER_CONTENT.exploreLinks.map((link) => (
+              {[
+                { label: "Services", href: "#services" },
+                { label: "Tarifs", href: "#pricing" },
+                { label: "Comment ça marche", href: "#process" },
+                { label: "Réalisations", href: "#portfolio" },
+                { label: "FAQ", href: "#faq" },
+              ].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={`/${link.href}`}

@@ -134,10 +134,10 @@ export default function Hero() {
           <span className="inline-flex items-center gap-1.5">
             {/* Étoile utilisant ton vert */}
             <Star className="h-3.5 w-3.5 fill-green-accent text-green-accent" />
-            Support direct sur WhatsApp
+            Reconnu par +11 entreprises à travers le monde
           </span>
           <span className="hidden opacity-25 sm:inline">|</span>
-          <span>Outils pensés pour les connexions lentes</span>
+          <span>Livré sous 4 jours</span>
         </motion.div>
       </div>
 
