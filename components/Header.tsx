@@ -33,37 +33,35 @@ export default function Navbar() {
     >
       <div
         className={`relative *backdrop-blur-md transition-all duration-300 ${
-          scrolled 
-            ? "bg-background border-none py-3" 
-            : "bg-transparent py-3"
+          scrolled ? "bg-background border-none py-3" : "bg-transparent py-3"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo - Utilise la font Syne définie dans ton CSS */}
           <Link href="/">
-              <div className="flex items-center space-x-3">
-                {/* logo mobile */}
-                <div className="lg:hidden">
-                  <Image
-                    src="/logo/logo-1.jpg"
-                    height={40}
-                    width={40}
-                    alt="Nordev Agency logo"
-                    quality={100}
-                  />
-                </div>
-                {/* logo desk */}
-                <div className="hidden lg:block">
-                  <Image
-                    src="/logo/logo-2.jpg"
-                    height={230}
-                    width={230}
-                    alt="Nordev Agency logo"
-                     className="h-auto w-[195px] xl:w-[220px] rounded-md object-contain mix-blend-multiply"
-                  />
-                </div>
+            <div className="flex items-center space-x-3">
+              {/* logo mobile */}
+              <div className="lg:hidden">
+                <Image
+                  src="/logo/logo-1.jpg"
+                  height={40}
+                  width={40}
+                  alt="Nordev Agency logo"
+                  quality={100}
+                />
               </div>
-            </Link>
+              {/* logo desk */}
+              <div className="hidden lg:block">
+                <Image
+                  src="/logo/logo-2.jpg"
+                  height={230}
+                  width={230}
+                  alt="Nordev Agency logo"
+                  className="h-auto w-48.75 xl:w-55 rounded-md object-contain mix-blend-multiply"
+                />
+              </div>
+            </div>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-8 md:flex">
@@ -81,28 +79,28 @@ export default function Navbar() {
           </nav>
 
           <Link href="#contact" className="hidden md:flex">
-              <button 
+            <button
               // className="bg- text-sm text-white pl-8 pr-2 py-2 rounded-full hover:bg-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1  group"
               className="animate-pulse-glow-green font-display flex items-center gap-4 justify-center rounded-full bg-green-accent pl-6 py-2 md:py-2.5 pr-3.5 text-sm font-bold text-black transition-transform hover:scale-105 active:scale-95"
-              >
-                <span className="">Book a Call</span>
-                <span className="bg-white w-8 h-8 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
-                  <svg
-                    className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13 7l5 5m0 0l-5 5m5-5H6"
-                    />
-                  </svg>
-                </span>
-              </button>
-            </Link>
+            >
+              <span className="">Book a Call</span>
+              <span className="bg-white w-8 h-8 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
+                <svg
+                  className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </span>
+            </button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button

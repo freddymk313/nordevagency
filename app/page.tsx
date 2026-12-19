@@ -12,11 +12,11 @@ import { Comparison } from "@/components/Comparison"
 import Services from "@/components/Services"
 import Process from "@/components/Process"
 import Metrics from "@/components/Metrics"
+import Faq from "@/components/Faq"
 
 export default function Home() {
   return (
     <>
-      {/* <Header /> */}
       <Hero />
       <TrustedBy />
       <Comparison />
@@ -26,9 +26,8 @@ export default function Home() {
       <Testimonials />
       <Metrics />
       <Pricing />
-
+      <Faq />
       <FinalCTA />
-      {/* <Footer /> */}
       <WhatsappBtn />
     </>
   );

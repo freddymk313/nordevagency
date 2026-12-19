@@ -1,143 +1,57 @@
 "use client";
-import { useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import Link from "next/link";
-
-type Project = {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  image: string;
-  technologies: string[];
-  link: string;
-};
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "Funda Online",
-    description: "Online learning platform...",
-    category: "Web Development",
-    image: "/portfolio/funda.png",
-    technologies: ["Next.js", "TypeScript", "Sanity", "Tailwind"],
-    link: "https://funda-online.com",
-  },
-  {
-    id: 2,
-    title: "CS Bisournouse",
-    description: "Website for school...",
-    category: "Web Development",
-    image: "/portfolio/csbis.png",
-    technologies: ["React", "TypeScript", "Node.js", "Tailwind"],
-    link: "https://csbisournouse.vercel.app",
-  },
-  {
-    id: 3,
-    title: "Metro Travels",
-    description: "Travel booking site...",
-    category: "Web Development",
-    image: "/portfolio/metro.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://metrotravels.vercel.app/destinations",
-  },
-  {
-    id: 4,
-    title: "Asunicaco",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/1.PNG",
-    technologies: ["Codegniter", "Php", "Bootstrap"],
-    link: "https://pexelsinovation.vercel.app",
-  },
-  {
-    id: 5,
-    title: "Jexweb",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/jexweb.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://jexweb.vercel.app",
-  },
-  {
-    id: 6,
-    title: "Congodmp",
-    description: "SAAS platform...",
-    category: "Web Development",
-    image: "/portfolio/congodmp.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind", "Shadcn UI"],
-    link: "https://congodmp.vercel.app",
-  },
-  {
-    id: 7,
-    title: "CCPS",
-    description: "Website for NGO...",
-    category: "Web Development",
-    image: "/portfolio/ccps.png",
-    technologies: ["React", "TypeScript", "Tailwind"],
-    link: "https://ccps.vercel.app",
-  },
-  {
-    id: 8,
-    title: "Pexelsinovation",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/pexels.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://pexelsinovation.vercel.app",
-  },
-  {
-    id: 9,
-    title: "Mizitikilili",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/mizitikilili.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://mizitikilili.vercel.app",
-  },
-  {
-    id: 10,
-    title: "Nordev",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/nordev.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://nordev-inc.lovable.app/",
-  },
-  {
-    id: 11,
-    title: "La Bonne fourchette",
-    description: "Landing page...",
-    category: "Web Development",
-    image: "/portfolio/la-bonne-fourchette.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://la-bonne-fourchette.vercel.app",
-  },
-];
+import { PROJECTS_CONTENT, type ProjectCard } from "@/content";
 
 export default function Portfolio() {
-  const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
+  const projects = PROJECTS_CONTENT.cards;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const next = () => {
-    setDirection(1);
-    setIndex((i) => (i + 1) % projects.length);
-  };
-  const prev = () => {
-    setDirection(-1);
-    setIndex((i) => (i - 1 + projects.length) % projects.length);
+  const updateActiveIndex = () => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const firstSlide = el.querySelector<HTMLElement>("[data-slide]");
+    if (!firstSlide) return;
+
+    const gap = 24;
+    const step = firstSlide.offsetWidth + gap;
+    const idx = Math.min(
+      projects.length - 1,
+      Math.max(0, Math.round(el.scrollLeft / step))
+    );
+    setActiveIndex(idx);
   };
 
-  const visible = [0, 1, 2].map(
-    (offset) => projects[(index + offset) % projects.length],
-  );
+  useEffect(() => {
+    updateActiveIndex();
+    window.addEventListener("resize", updateActiveIndex, { passive: true });
+    return () => window.removeEventListener("resize", updateActiveIndex);
+  }, [projects.length]);
+
+  const scrollBySlide = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const nextIdx = (activeIndex + dir + projects.length) % projects.length;
+    const slides = el.querySelectorAll<HTMLElement>("[data-slide]");
+    const target = slides[nextIdx];
+
+    if (target) {
+      el.scrollTo({
+        left: target.offsetLeft - el.offsetLeft,
+        behavior: "smooth",
+      });
+    } else {
+      el.scrollBy({
+        left: dir * Math.max(320, el.clientWidth * 0.75),
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <section id="portfolio" className="relative py-24 sm:py-32 bg-background">
@@ -146,45 +60,42 @@ export default function Portfolio() {
           eyebrow="Portfolio"
           title={
             <>
-              Work we're <span className="text-muted-foreground">proud of.</span>
+              Work we&apos;re{" "}
+              <span className="text-muted-foreground">proud of.</span>
             </>
           }
-          subtitle="Swipe to explore. Click to see the live site."
+          subtitle="Scroll or use the controls to explore. Click to see the live site."
         />
 
-        {/* <div className="relative mx-auto mt-16 w-full max-w-md aspect-16/11"> */}
-        <div className="relative mx-auto mt-16 flex h-72.75 md:h-87.5 w-full max-w-md items-center justify-center">
-          <AnimatePresence initial={false} custom={direction}>
-            {visible.map((p, i) => (
-              <Card
-                key={`${p.title}-${index}-${i}`}
-                project={p}
-                stackIndex={i}
-                isTop={i === 0}
-                onSwipe={(dir) => {
-                  if (dir > 0) next();
-                  else prev();
-                }}
-              />
-            ))}
-          </AnimatePresence>
+        {/* Rail horizontal scrollable */}
+        <div
+          ref={trackRef}
+          onScroll={updateActiveIndex}
+          className="mx-2 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-4 lg:-mx-8 lg:px-8"
+        >
+          {projects.map((project) => (
+            <PortfolioCard key={project.id} project={project} />
+          ))}
         </div>
 
-        <div className="mt-19 flex items-center justify-center gap-4">
+        {/* Navigation synchronisée avec le rail */}
+        <div className="mt-10 flex items-center justify-center gap-4">
           <button
-            onClick={prev}
+            type="button"
+            onClick={() => scrollBySlide(-1)}
             className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
             <ArrowLeft className="h-4 w-4" /> Previous
           </button>
-          <span className="font-display text-sm tabular-nums text-muted-foreground">
-            <span className="text-foreground">
-              {String(index + 1).padStart(2, "0")}
+          <span className="min-w-[64px] text-center font-display text-sm tabular-nums text-muted-foreground">
+            <span className="font-semibold text-foreground">
+              {String(activeIndex + 1).padStart(2, "0")}
             </span>{" "}
             / {String(projects.length).padStart(2, "0")}
           </span>
           <button
-            onClick={next}
+            type="button"
+            onClick={() => scrollBySlide(1)}
             className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
             Next <ArrowRight className="h-4 w-4" />
@@ -195,90 +106,47 @@ export default function Portfolio() {
   );
 }
 
-function Card({
-  project,
-  stackIndex,
-  isTop,
-  onSwipe,
-}: {
-  project: Project;
-  stackIndex: number;
-  isTop: boolean;
-  onSwipe: (dir: number) => void;
-}) {
-  const x = useMotionValue(0);
-  const rotate = useTransform(x, [-300, 0, 300], [-18, 0, 18]);
-  const opacity = useTransform(x, [-300, -150, 0, 150, 300], [0, 1, 1, 1, 0]);
-
-  const baseScale = 1 - stackIndex * 0.05;
-  const baseY = stackIndex * 18;
-
+function PortfolioCard({ project }: { project: ProjectCard }) {
   return (
-    <motion.div
-      className="absolute h-full w-full"
-      style={{
-        zIndex: 10 - stackIndex,
-        x: isTop ? x : 0,
-        rotate: isTop ? rotate : 0,
-        opacity: isTop ? opacity : 1,
-      }}
-      initial={{ scale: baseScale - 0.05, y: baseY + 10, opacity: 0 }}
-      animate={{ scale: baseScale, y: baseY, opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ type: "spring", stiffness: 260, damping: 30 }}
-      drag={isTop ? "x" : false}
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.7}
-      onDragEnd={(_, info) => {
-        if (Math.abs(info.offset.x) > 120 || Math.abs(info.velocity.x) > 500) {
-          onSwipe(info.offset.x > 0 ? 1 : -1);
-        }
-      }}
-      whileTap={isTop ? { cursor: "grabbing" } : undefined}
+    <article
+      data-slide
+      className="group flex w-[86vw] max-w-[540px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-green-accent/70 sm:w-[62vw] lg:w-[45vw]"
     >
-      <div className="group relative flex h-full w-full flex-col overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl">
-        {/* Zone Image : Remplit tout le haut de la carte */}
-        {/* <div className="relative flex-1 overflow-hidden bg-muted">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
+        {project.image && (
           <img
             src={project.image}
-            alt={project.title}
-            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            alt={project.alt || project.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-black/5 pointer-events-none" />
-        </div> */}
-        <div className="relative flex-1 overflow-hidden bg-muted">
-          <div className="h-full w-full overflow-y-auto">
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full object-contain"
-            />
-          </div>
+        )}
+      </div>
 
-          {/* léger overlay */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-        </div>
-
-        {/* Barre d'info (Bas de la carte) */}
-        <div className="flex items-center justify-between gap-4 border-t border-border bg-card p-6">
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-green-accent">
+      <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+        <div className="min-w-0">
+          {project.category && (
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-green-accent">
               {project.category}
             </div>
-            <h3 className="mt-1 font-display text-lg font-bold text-foreground">
-              {project.title}
-            </h3>
-          </div>
-          <Link
+          )}
+          <h3 className="mt-0.5 truncate font-display text-base font-semibold text-foreground sm:text-lg">
+            {project.title}
+          </h3>
+        </div>
+
+        {project.link && (
+          <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand hover:text-brand"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
-            View <ExternalLink className="h-3 w-3" />
-          </Link>
-        </div>
+            <span>{project.linkLabel || "View"}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
       </div>
-    </motion.div>
+    </article>
   );
 }
