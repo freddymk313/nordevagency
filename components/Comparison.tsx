@@ -57,7 +57,12 @@ export function Comparison() {
 
         <SectionHeading
           eyebrow="Avant et après"
-          title={<>Ce que ça change, <span className="text-muted-foreground">concrètement.</span></>}
+          title={
+            <>
+              Ce que ça change,{" "}
+              <span className="text-muted-foreground">concrètement.</span>
+            </>
+          }
           subtitle="Les mêmes tâches du quotidien, avant et après notre intervention."
         />
 

@@ -3,10 +3,26 @@ import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 
 const steps = [
-  { n: "01", title: "Diagnostic gratuit", desc: "Un appel de 30 minutes. Vous nous racontez comment votre entreprise travaille et ce qui vous fait perdre du temps. Vous ne payez rien." },
-  { n: "02", title: "Proposition écrite", desc: "Sous 72 h, vous recevez un plan clair : ce que nous construisons, en combien de temps, à quel prix." },
-  { n: "03", title: "Création et tests", desc: "Nous construisons votre solution, nous la testons avec vous et nous corrigeons avant la mise en service." },
-  { n: "04", title: "Mise en service et suivi", desc: "Votre outil est en ligne et nous restons joignables sur WhatsApp pour la suite." },
+  {
+    n: "01",
+    title: "Diagnostic gratuit",
+    desc: "Un appel de 30 minutes. Vous nous racontez comment votre entreprise travaille et ce qui vous fait perdre du temps. Vous ne payez rien.",
+  },
+  {
+    n: "02",
+    title: "Proposition écrite",
+    desc: "Sous 72 h, vous recevez un plan clair : ce que nous construisons, en combien de temps, à quel prix.",
+  },
+  {
+    n: "03",
+    title: "Création et tests",
+    desc: "Nous construisons votre solution, nous la testons avec vous et nous corrigeons avant la mise en service.",
+  },
+  {
+    n: "04",
+    title: "Mise en service et suivi",
+    desc: "Votre outil est en ligne et nous restons joignables sur WhatsApp pour la suite.",
+  },
 ];
 
 export default function Process() {
@@ -18,7 +34,14 @@ export default function Process() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Comment ça marche"
-          title={<>Quatre étapes, <span className="text-muted-foreground">sans mauvaise surprise.</span></>}
+          title={
+            <>
+              Quatre étapes,{" "}
+              <span className="text-muted-foreground">
+                sans mauvaise surprise.
+              </span>
+            </>
+          }
           subtitle="Un parcours clair, du premier échange à la mise en service."
         />
 

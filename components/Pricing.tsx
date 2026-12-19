@@ -7,21 +7,36 @@ const tiers = [
   {
     name: "Démarrage",
     price: "150 $",
-    features: ["Une page web (landing page)", "Adapté au mobile", "Bases du référencement Google", "Livré en 7 jours"],
+    features: [
+      "Une page web (landing page)",
+      "Adapté au mobile",
+      "Bases du référencement Google",
+      "Livré en 7 jours",
+    ],
     cta: "Choisir Démarrage",
     highlighted: false,
   },
   {
     name: "Croissance",
     price: "500 $",
-    features: ["Jusqu’à 5 pages", "Adapté au mobile", "Référencement Google complet", "Livré en 14 jours"],
+    features: [
+      "Jusqu’à 5 pages",
+      "Adapté au mobile",
+      "Référencement Google complet",
+      "Livré en 14 jours",
+    ],
     cta: "Choisir Croissance",
     highlighted: true,
   },
   {
     name: "Premium",
     price: "Sur mesure",
-    features: ["Site, application, automatisation ou assistant IA", "Toutes les fonctionnalités", "Support dédié sur WhatsApp", "Livraison prioritaire"],
+    features: [
+      "Site, application, automatisation ou assistant IA",
+      "Toutes les fonctionnalités",
+      "Support dédié sur WhatsApp",
+      "Livraison prioritaire",
+    ],
     cta: "Demander un devis",
     highlighted: false,
   },
@@ -33,7 +48,12 @@ export default function Pricing() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Tarifs"
-          title={<>Des prix simples, <span className="text-muted-foreground">et transparents.</span></>}
+          title={
+            <>
+              Des prix simples,{" "}
+              <span className="text-muted-foreground">et transparents.</span>
+            </>
+          }
           subtitle="Pas de frais cachés. Le prix est écrit dans votre proposition avant que vous payiez quoi que ce soit."
         />
 
@@ -62,8 +82,14 @@ export default function Pricing() {
                   {t.name}
                 </h3>
                 <div className="mt-4 flex items-baseline gap-1">
-                  <span className="font-display text-5xl font-extrabold tracking-tight text-foreground">{t.price}</span>
-                  {t.price !== "Sur mesure" && <span className="text-muted-foreground text-sm">/projet</span>}
+                  <span className="font-display text-5xl font-extrabold tracking-tight text-foreground">
+                    {t.price}
+                  </span>
+                  {t.price !== "Sur mesure" && (
+                    <span className="text-muted-foreground text-sm">
+                      /projet
+                    </span>
+                  )}
                 </div>
               </div>
 

@@ -37,11 +37,13 @@ export default function FinalCTA() {
         </div>
 
         <h2 className="mt-8 font-display text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-          Parlons de <span className="text-muted-foreground">votre entreprise.</span>
+          Parlons de{" "}
+          <span className="text-muted-foreground">votre entreprise.</span>
         </h2>
 
         <p className="mx-auto mt-6 max-w-[680px] text-balance font-sans text-base leading-relaxed text-ink sm:text-lg">
-          Racontez-nous comment votre entreprise travaille. Vous repartez avec une proposition écrite sous 72 h, sans avoir payé quoi que ce soit.
+          Racontez-nous comment votre entreprise travaille. Vous repartez avec
+          une proposition écrite sous 72 h, sans avoir payé quoi que ce soit.
         </p>
 
         <div className="mt-12 flex justify-center">

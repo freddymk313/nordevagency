@@ -53,7 +53,9 @@ export default function Services() {
           title={
             <>
               Le numérique et l’IA,{" "}
-              <span className="text-muted-foreground">au service de votre travail.</span>
+              <span className="text-muted-foreground">
+                au service de votre travail.
+              </span>
             </>
           }
           subtitle="Nous commençons par comprendre comment vous travaillez. Ensuite, nous construisons ce qui vous fait gagner du temps."
