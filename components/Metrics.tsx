@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 const metrics = [
-  { value: 50, suffix: "+", label: "Projects delivered" },
-  { value: 14, suffix: " days", label: "Avg. delivery time" },
-  { value: 98, suffix: "%", label: "Satisfaction rate" },
-  { value: 3, suffix: "x", label: "Avg. traffic boost" },
+  { value: 11, suffix: "", label: "Projets en ligne" },
+  { value: 30, suffix: " min", label: "De diagnostic gratuit" },
+  { value: 72, suffix: " h", label: "Pour recevoir votre proposition écrite" },
+  { value: 14, suffix: " jours max.", label: "Pour livrer un site de 1 à 5 pages" },
 ];
 
 function Counter({ to, suffix }: { to: number; suffix: string }) {

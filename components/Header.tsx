@@ -7,10 +7,9 @@ import Image from "next/image";
 
 const links = [
   { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#process", label: "Comment ça marche" },
+  { href: "#portfolio", label: "Réalisations" },
+  { href: "#pricing", label: "Tarifs" },
 ];
 
 export default function Navbar() {
@@ -83,7 +82,7 @@ export default function Navbar() {
               // className="bg- text-sm text-white pl-8 pr-2 py-2 rounded-full hover:bg-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1  group"
               className="animate-pulse-glow-green font-display flex items-center gap-4 justify-center rounded-full bg-green-accent pl-6 py-2 md:py-2.5 pr-3.5 text-sm font-bold text-black transition-transform hover:scale-105 active:scale-95"
             >
-              <span className="">Book a Call</span>
+              <span className="">Diagnostic gratuit</span>
               <span className="bg-white w-8 h-8 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
                 <svg
                   className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
@@ -106,7 +105,7 @@ export default function Navbar() {
           <button
             className="inline-flex h-10 w-10 p-2 items-center bg-muted justify-center rounded-full text-foreground md:hidden"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label="Ouvrir le menu"
           >
             {open ? <X className="h-8 w-8" /> : <Menu className="h-8 w-9" />}
           </button>
@@ -147,7 +146,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-4 inline-flex items-center justify-center rounded-full bg-green-accent py-4 font-display text-base font-bold text-black"
               >
-                Book a Call
+                Diagnostic gratuit
               </a>
             </div>
           </motion.div>

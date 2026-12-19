@@ -21,7 +21,7 @@ export default function Portfolio() {
     const step = firstSlide.offsetWidth + gap;
     const idx = Math.min(
       projects.length - 1,
-      Math.max(0, Math.round(el.scrollLeft / step))
+      Math.max(0, Math.round(el.scrollLeft / step)),
     );
     setActiveIndex(idx);
   };
@@ -57,14 +57,14 @@ export default function Portfolio() {
     <section id="portfolio" className="relative py-24 sm:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Portfolio"
+          eyebrow="Réalisations"
           title={
             <>
-              Work we&apos;re{" "}
-              <span className="text-muted-foreground">proud of.</span>
+              Des projets en ligne,{" "}
+              <span className="text-muted-foreground">que vous pouvez visiter.</span>
             </>
           }
-          subtitle="Scroll or use the controls to explore. Click to see the live site."
+          subtitle="Faites glisser pour parcourir. Cliquez pour voir le site en ligne."
         />
 
         {/* Rail horizontal scrollable */}
@@ -85,7 +85,7 @@ export default function Portfolio() {
             onClick={() => scrollBySlide(-1)}
             className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
-            <ArrowLeft className="h-4 w-4" /> Previous
+            <ArrowLeft className="h-4 w-4" /> Précédent
           </button>
           <span className="min-w-[64px] text-center font-display text-sm tabular-nums text-muted-foreground">
             <span className="font-semibold text-foreground">
@@ -98,7 +98,7 @@ export default function Portfolio() {
             onClick={() => scrollBySlide(1)}
             className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
-            Next <ArrowRight className="h-4 w-4" />
+            Suivant <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -142,7 +142,7 @@ function PortfolioCard({ project }: { project: ProjectCard }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
-            <span>{project.linkLabel || "View"}</span>
+            <span>{project.linkLabel || "Voir"}</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}

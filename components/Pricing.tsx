@@ -5,24 +5,24 @@ import SectionHeading from "./SectionHeading";
 
 const tiers = [
   {
-    name: "Starter",
-    price: "$150",
-    features: ["1-page landing page", "Mobile responsive", "SEO basics", "7-day delivery"],
-    cta: "Get Started",
+    name: "Démarrage",
+    price: "150 $",
+    features: ["Une page web (landing page)", "Adapté au mobile", "Bases du référencement Google", "Livré en 7 jours"],
+    cta: "Choisir Démarrage",
     highlighted: false,
   },
   {
-    name: "Growth",
-    price: "$500",
-    features: ["Up to 5 pages", "Mobile responsive", "Full SEO setup", "14-day delivery"],
-    cta: "Most Popular",
+    name: "Croissance",
+    price: "500 $",
+    features: ["Jusqu’à 5 pages", "Adapté au mobile", "Référencement Google complet", "Livré en 14 jours"],
+    cta: "Choisir Croissance",
     highlighted: true,
   },
   {
     name: "Premium",
-    price: "Custom",
-    features: ["Full custom project", "All features", "Dedicated support", "Priority delivery"],
-    cta: "Contact Us",
+    price: "Sur mesure",
+    features: ["Site, application, automatisation ou assistant IA", "Toutes les fonctionnalités", "Support dédié sur WhatsApp", "Livraison prioritaire"],
+    cta: "Demander un devis",
     highlighted: false,
   },
 ];
@@ -32,9 +32,9 @@ export default function Pricing() {
     <section id="pricing" className="relative py-24 sm:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Pricing"
-          title={<>Simple, <span className="text-muted-foreground">transparent pricing.</span></>}
-          subtitle="No surprises. No hidden fees. Just results."
+          eyebrow="Tarifs"
+          title={<>Des prix simples, <span className="text-muted-foreground">et transparents.</span></>}
+          subtitle="Pas de frais cachés. Le prix est écrit dans votre proposition avant que vous payiez quoi que ce soit."
         />
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -53,15 +53,17 @@ export default function Pricing() {
             >
               {t.highlighted && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-green-accent px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-background">
-                  Most Popular
+                  Recommandé
                 </div>
               )}
-              
+
               <div className="mb-8">
-                <h3 className="font-display text-xl font-bold text-foreground">{t.name}</h3>
+                <h3 className="font-display text-xl font-bold text-foreground">
+                  {t.name}
+                </h3>
                 <div className="mt-4 flex items-baseline gap-1">
                   <span className="font-display text-5xl font-extrabold tracking-tight text-foreground">{t.price}</span>
-                  {t.price !== "Custom" && <span className="text-muted-foreground text-sm">/project</span>}
+                  {t.price !== "Sur mesure" && <span className="text-muted-foreground text-sm">/projet</span>}
                 </div>
               </div>
 
@@ -71,7 +73,9 @@ export default function Pricing() {
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-accent/10">
                       <Check className="h-3 w-3 text-green-accent stroke-[3px]" />
                     </div>
-                    <span className="text-muted-foreground leading-relaxed">{f}</span>
+                    <span className="text-muted-foreground leading-relaxed">
+                      {f}
+                    </span>
                   </li>
                 ))}
               </ul>

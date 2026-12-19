@@ -1,46 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Monitor, 
-  Code2, 
-  Smartphone, 
-  Search, 
-  Zap, 
-  RotateCcw 
+import {
+  Monitor,
+  Code2,
+  Smartphone,
+  Search,
+  Zap,
+  RotateCcw,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const services = [
   {
     icon: <Monitor className="h-6 w-6" />,
-    title: "Custom Web Design",
-    desc: "Unique, conversion-focused designs tailored to your brand identity.",
+    title: "Sites web sur mesure",
+    desc: "Un site clair, rapide et facile à trouver, qui inspire confiance et fait venir des clients.",
   },
   {
     icon: <Code2 className="h-6 w-6" />,
-    title: "Web Development",
-    desc: "Fast, scalable sites built with Next.js and modern technology.",
+    title: "Logiciels sur mesure",
+    desc: "Devis, factures, commandes, stocks : un outil construit pour votre façon de travailler.",
   },
   {
     icon: <Smartphone className="h-6 w-6" />,
-    title: "Mobile-First Design",
-    desc: "Flawless experience on every screen, from iPhone to Desktop.",
+    title: "Applications mobiles",
+    desc: "Une application que vos équipes ou vos clients utilisent tous les jours, même avec une connexion lente.",
   },
   {
     icon: <Search className="h-6 w-6" />,
-    title: "SEO Optimization",
-    desc: "Get found by the clients who need your services the most.",
+    title: "Assistants IA",
+    desc: "Un assistant qui répond à vos clients sur WhatsApp, classe les demandes et prépare vos documents.",
   },
   {
     icon: <Zap className="h-6 w-6" />,
-    title: "Performance & Speed",
-    desc: "Sub-2s load times, optimized to maximize your conversion rate.",
+    title: "Automatisation des tâches",
+    desc: "Relances, rapports, mises à jour : ce qui se répète se fait tout seul.",
   },
   {
     icon: <RotateCcw className="h-6 w-6" />,
-    title: "Redesign & Refresh",
-    desc: "We take your existing site from forgettable to unforgettable.",
+    title: "Refonte et évolutions",
+    desc: "Votre site ou votre outil existe déjà ? Nous le reprenons, le corrigeons et le faisons évoluer.",
   },
 ];
 
@@ -52,11 +52,11 @@ export default function Services() {
           eyebrow="Services"
           title={
             <>
-              Everything you need to{" "}
-              <span className="text-muted-foreground">dominate online.</span>
+              Le numérique et l’IA,{" "}
+              <span className="text-muted-foreground">au service de votre travail.</span>
             </>
           }
-          subtitle="We handle every pixel, every line of code, every word."
+          subtitle="Nous commençons par comprendre comment vous travaillez. Ensuite, nous construisons ce qui vous fait gagner du temps."
         />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

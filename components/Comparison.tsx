@@ -4,19 +4,19 @@ import { Check, X } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const without = [
-  "Generic template sites",
-  "Weeks of back-and-forth",
-  "No strategy, just pages",
-  "You disappear on Google",
-  "Looks like every competitor",
+  "Devis et factures retapés à la main",
+  "Des chiffres dispersés entre Excel, cahiers et WhatsApp",
+  "Des clients qui attendent une réponse",
+  "Une présence en ligne qui ne donne pas confiance",
+  "Des heures perdues à corriger et à relancer",
 ];
 
 const withN = [
-  "100% custom-built",
-  "Delivered in 14 days",
-  "Built to convert",
-  "SEO-ready from day one",
-  "Stands out instantly",
+  "Des documents prêts en quelques minutes",
+  "Un suivi à jour, consultable sur votre téléphone",
+  "Un assistant qui répond tout de suite sur WhatsApp",
+  "Un site clair, rapide, qui inspire confiance",
+  "Votre temps rendu à ce qui fait avancer l’entreprise",
 ];
 
 export function Comparison() {
@@ -56,14 +56,14 @@ export function Comparison() {
         /> */}
 
         <SectionHeading
-          eyebrow="From ignored to world-class"
-          title={<>Your website is your best salesperson. <span className="text-muted-foreground">Is yours doing its job?</span></>}
-          subtitle="Most agency websites lose visitors in the first 5 seconds. We fix that."
+          eyebrow="Avant et après"
+          title={<>Ce que ça change, <span className="text-muted-foreground">concrètement.</span></>}
+          subtitle="Les mêmes tâches du quotidien, avant et après notre intervention."
         />
 
         <div className="grid gap-6 md:grid-cols-2 mt-16">
-          <Card variant="bad" title="Without Nordev" items={without} />
-          <Card variant="good" title="With Nordev" items={withN} />
+          <Card variant="bad" title="Sans Nordev" items={without} />
+          <Card variant="good" title="Avec Nordev" items={withN} />
         </div>
       </div>
     </section>

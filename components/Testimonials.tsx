@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
+// TODO: remplacer par de vrais témoignages avant de réactiver la section
 const testimonials = [
   {
     quote: "Nordev transformed our online presence completely. Within 2 weeks we had a site we were proud to share. Leads tripled in the first month.",
@@ -34,9 +35,9 @@ export default function Testimonials() {
     <section id="testimonials" className="relative py-24 sm:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Testimonials"
-          title={<>Our clients don't leave. <span className="text-muted-foreground">They send referrals.</span></>}
-          subtitle="Real results for real businesses. Here is what they say about Nordev."
+          eyebrow="Témoignages"
+          title={<>Ils nous ont fait confiance, <span className="text-muted-foreground">voici ce qu’ils en disent.</span></>}
+          subtitle="De vrais clients, de vrais projets."
         />
 
         <div className="mt-16 grid gap-6 lg:grid-cols-3">

@@ -22,7 +22,7 @@ export const WhatsappBtn = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="relative w-16 h-16 bg-primary-foreground border border-white/10 text-white rounded-full flex items-center justify-center shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-green-accent/60 hover:scale-105 active:scale-95"
-        aria-label="Écrire sur WhatsApp"
+        aria-label="Contacter Nordev sur WhatsApp"
       >
         <FaWhatsapp className="w-7 h-7 transition-colors group-hover:text-green-accent" />
         <div className="absolute top-0.5 right-0.5 w-4 h-4 bg-green-accent border-2 border-primary-foreground rounded-full" />

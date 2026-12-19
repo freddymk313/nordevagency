@@ -18,8 +18,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Nordev Agency",
-  description: "Votre agence de développement web sur mesure",
+  title: "Nordev Agency · Numérique et IA pour entreprises",
+  description:
+    "Sites web, applications mobiles et automatisation par l’IA pour gagner du temps et mieux travailler. Diagnostic gratuit.",
 };
 
 export default function RootLayout({

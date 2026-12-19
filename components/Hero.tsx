@@ -65,16 +65,16 @@ export default function Hero() {
           className="font-display text-[clamp(34px,6vw,74px)] font-semibold leading-[1.02] tracking-tight"
         >
           <motion.span variants={lineChild} className="text-muted-foreground">
-            {HERO_CONTENT.line1}
+            Faites en quelques minutes
           </motion.span>{" "}
           <motion.span variants={lineChild} className="text-muted-foreground">
-            {HERO_CONTENT.line2}
+            ce qui vous prend
           </motion.span>{" "}
           <motion.span
             variants={lineChild}
             className="relative inline-block text-foreground"
           >
-            {HERO_CONTENT.line3}
+            des heures.
           </motion.span>
         </motion.div>
 
@@ -84,7 +84,7 @@ export default function Hero() {
           transition={{ delay: 0.28, duration: 0.45, ease: "easeOut" }}
           className="mx-auto mt-7 max-w-155 text-balance font-sans text-base leading-relaxed text-ink sm:text-lg"
         >
-          {HERO_CONTENT.subtitle}
+          Site web, application mobile, automatisation et assistants IA : nous mettons le numérique au service de votre travail, quel que soit votre secteur.
         </motion.p>
 
         <motion.div
@@ -98,7 +98,7 @@ export default function Hero() {
               // className="bg- text-sm text-white pl-8 pr-2 py-2 rounded-full hover:bg-black transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1  group"
               className="*animate-pulse-glow-green font-display flex items-center gap-4 justify-center rounded-full bg-green-accent pl-6 py-2 md:py-2.5 pr-3.5 text-sm font-bold text-black transition-transform *hover:scale-105 active:scale-95"
             >
-              <span className="">{HERO_CONTENT.primaryCtaLabel}</span>
+              <span className="">Diagnostic gratuit</span>
               <span className="bg-background w-9 h-9 rounded-full flex items-center justify-center text-black group-hover:bg-gray-100 transition-colors">
                 <svg
                   className="w-5 h-5 group-hover:translate-x-0.5 transition-transform"
@@ -121,7 +121,7 @@ export default function Hero() {
             href="#portfolio"
             className="inline-flex items-center justify-center rounded-full border border-border bg-transparent px-7 py-4 text-base font-semibold text-foreground transition-colors hover:bg-background"
           >
-            {HERO_CONTENT.secondaryCtaLabel}
+            Voir nos réalisations
           </Link>
         </motion.div>
 
@@ -134,17 +134,17 @@ export default function Hero() {
           <span className="inline-flex items-center gap-1.5">
             {/* Étoile utilisant ton vert */}
             <Star className="h-3.5 w-3.5 fill-green-accent text-green-accent" />
-            Trusted by 15+ businesses worldwide
+            Support direct sur WhatsApp
           </span>
           <span className="hidden opacity-25 sm:inline">|</span>
-          <span>Delivered in under 14 days</span>
+          <span>Outils pensés pour les connexions lentes</span>
         </motion.div>
       </div>
 
       {/* Flèche de scroll utilisant ta couleur de texte secondaire */}
       <motion.a
         href="#trust"
-        aria-label="Scroll down"
+        aria-label="Faire défiler vers le bas"
         initial={{ opacity: 0 }}
         animate={{ opacity: [0, 1, 0.5] }}
         transition={{ delay: 2, duration: 2, repeat: Infinity }}
