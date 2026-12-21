@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import Link from "next/link";
 import SectionHeading from "./SectionHeading";
-import { PROJECTS_CONTENT, type ProjectCard } from "@/content";
+import { projects, hasCaseStudy, type Project } from "@/data/projects";
 
 export default function Portfolio() {
-  const projects = PROJECTS_CONTENT.cards;
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -74,7 +74,7 @@ export default function Portfolio() {
           className="mx-2 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-4 lg:-mx-8 lg:px-8"
         >
           {projects.map((project) => (
-            <PortfolioCard key={project.id} project={project} />
+            <PortfolioCard key={project.slug} project={project} />
           ))}
         </div>
 
@@ -106,7 +106,9 @@ export default function Portfolio() {
   );
 }
 
-function PortfolioCard({ project }: { project: ProjectCard }) {
+function PortfolioCard({ project }: { project: Project }) {
+  const caseStudy = hasCaseStudy(project);
+
   return (
     <article
       data-slide
@@ -135,16 +137,26 @@ function PortfolioCard({ project }: { project: ProjectCard }) {
           </h3>
         </div>
 
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+        {caseStudy ? (
+          <Link
+            href={`/realisations/${project.slug}`}
             className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
           >
-            <span>{project.linkLabel || "Voir"}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+            <span>Voir le projet</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        ) : (
+          project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-green-accent hover:text-green-accent"
+            >
+              <span>{project.linkLabel || "Voir"}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )
         )}
       </div>
     </article>

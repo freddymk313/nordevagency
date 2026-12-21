@@ -18,6 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nordevagency.vercel.app"),
   title: "Nordev Agency · Numérique et IA pour entreprises",
   description:
     "Sites web, applications mobiles et automatisation par l’IA pour gagner du temps et mieux travailler. Diagnostic gratuit.",
