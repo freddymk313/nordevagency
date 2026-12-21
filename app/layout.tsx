@@ -38,7 +38,7 @@ export default function RootLayout({
       </head>
       <body className={`${poppins.variable} ${inter.variable} antialiased`}>
         <NextIntlClientProvider>
-          <TopBar />
+          {/* <TopBar /> */}
           <Header />
           {children}
           <Footer />
